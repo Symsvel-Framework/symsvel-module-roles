@@ -14,7 +14,7 @@
   import { boApi } from '../../../../api/session';
   import { uiLanguage } from '../../../../api/locales';
   import {
-    roleCopy, validNewRoleCode, permissionGroups,
+    roleCopy, validNewRoleCode, permissionGroups, permissionLabel,
     type BoRole, type BoRolesResponse, type BoPermission, type BoPermissionCatalog
   } from '../../presentation';
 
@@ -214,7 +214,7 @@
                 <label class="permission-choice">
                   <input type="checkbox" checked={chosen.includes(permission.code)}
                     onchange={() => toggle(permission.code)} />
-                  <span>{permission.label}<small>{permission.code}{permission.technical ? ` · ${t.technical}` : ''}</small></span>
+                  <span>{permissionLabel(language, permission)}<small>{permission.code}{permission.technical ? ` · ${t.technical}` : ''}</small></span>
                 </label>
               {/each}
             </section>
