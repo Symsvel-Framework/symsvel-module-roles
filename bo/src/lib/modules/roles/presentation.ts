@@ -14,6 +14,7 @@ export type BoPermission = {
   resource: string;
   action: string;
   label: string;
+  default_label?: string;
   technical: boolean;
 };
 export type BoPermissionCatalog = { data: BoPermission[]; can_manage: boolean };
@@ -21,6 +22,13 @@ export type BoPermissionCatalog = { data: BoPermission[]; can_manage: boolean };
 export function validNewRoleCode(code: string): boolean {
   return /^ROLE_[A-Z][A-Z0-9_]*$/.test(code) &&
     !['ROLE_DEV', 'ROLE_SUPER_ADMIN', 'ROLE_ADMIN', 'ROLE_USER'].includes(code);
+}
+
+/** The ACL API supplies the original label independently of administrator overrides. */
+export function permissionLabel(language: string | null, permission: BoPermission): string {
+  const key = permission.default_label;
+  if (!key || permission.label !== key || !/^bo\.[a-z][a-z0-9_-]*\.permissions\.[a-zA-Z0-9_-]+$/.test(key)) return permission.label;
+  return generatedTranslation(language, key) ?? permission.label;
 }
 
 export function permissionGroups(items: readonly BoPermission[]): Record<string, BoPermission[]> {
@@ -73,7 +81,7 @@ const copy = {
 
 export type RoleCopy = typeof copy.fr;
 export function roleCopy(language: string | null): RoleCopy {
-  const base = language?.toLowerCase().split('-')[0] === 'en' ? copy.en : copy.fr;
+  const base = language?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? copy.fr : copy.en;
   return Object.fromEntries(Object.entries(base).map(([key, value]) => [
     key, generatedTranslation(language, 'bo.roles.' + key) ?? value
   ])) as RoleCopy;

@@ -29,3 +29,9 @@ Suppression rouge, enregistrement de rôle vert. Les rôles natifs et droits res
 Les variantes sémantiques sont fournies par Button et DataTable dans
 le Design System BO. Le bouton désactivé demeure gris et lisible.
 Contrôle visuel clair/sombre et CI requis.
+
+## Libellés des permissions / Permission labels
+
+FR : dans la sélection des droits, les libellés par défaut déclarés par les modules sous forme de clés bo.<module>.permissions.<clé> suivent la langue de l'interface via les traductions natives et le fallback EN. Les surcharges personnelles restent littérales. Aucun changement des droits ni des codes.
+
+EN: in the permission selector, module-owned default labels expressed as bo.<module>.permissions.<key> follow the UI language through the native translation catalogue and English fallback. Personal overrides remain literal. Permission codes and grants are unchanged.
