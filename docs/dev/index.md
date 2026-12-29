@@ -116,3 +116,9 @@ Les écrans du module lisent le nom public via `getProjectBrand()` du BO et affi
 
 Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides keep their existing priority. No account preference, API error code, permission or database value changes. The module presentation tests cover unsupported locales; local CT is required.
 The unsupported-locale regression assertions now expect English rather than the historical French fallback.
+
+## Design System BO (2026-12-29)
+
+FR : L'écran Roles compose le panneau et les groupes d'actions natifs, avec les jetons de saisie et de focus. La liste de permissions conserve sa zone défilante et ses contrôles spécifiques. Aucun changement d'API, d'autorisations ni de libellés. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
+
+EN: Roles composes native panels and action groups with form and focus tokens. The permission list retains its scrolling area and specialized controls. No API, permission or UI text changes. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.
