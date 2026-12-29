@@ -11,8 +11,13 @@ describe('roles BO design system', () => {
     const styles = source.split('<style>')[1];
     expect(styles).toBeDefined();
     expect(styles).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    expect(styles).toContain('var(--bo-control-height)');
-    expect(styles).toContain('var(--bo-focus)');
+    expect(source).toContain('bo-form');
+    expect(source).toContain('bo-label');
+    expect(source).toContain('bo-control');
+    expect(source).toContain('bo-fieldset');
+    expect(source).not.toMatch(/<input[^>]*type="checkbox"[^>]*bo-control/);
+    expect(styles).not.toContain('var(--bo-control-height)');
+    expect(styles).not.toContain('var(--bo-focus)');
   });
 });
 

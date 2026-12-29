@@ -198,14 +198,14 @@
 
   <Modal open={showForm} title={editing ? t.edit : t.create} onClose={() => showForm = false}>
     {#if formError}<Alert kind="error">{formError}</Alert>{/if}
-    <form class="role-form bo-stack bo-u-gap-3" onsubmit={save}>
-      <label for="role-code">{t.code}</label>
-      <input id="role-code" bind:value={code} disabled={editing !== null} maxlength="100" required />
+    <form class="role-form bo-form bo-u-gap-3" onsubmit={save}>
+      <label class="bo-label" for="role-code">{t.code}</label>
+      <input class="bo-control" id="role-code" bind:value={code} disabled={editing !== null} maxlength="100" required />
       {#if !editing}<small>{t.codeRule}</small>{/if}
-      <label for="role-label">{t.label}</label>
-      <input id="role-label" bind:value={label} maxlength="150" required />
+      <label class="bo-label" for="role-label">{t.label}</label>
+      <input class="bo-control" id="role-label" bind:value={label} maxlength="150" required />
       {#if canManage && catalogue.length > 0}
-        <fieldset>
+        <fieldset class="bo-fieldset bo-u-mt-3">
           <legend>{t.permissions}</legend>
           {#each Object.entries(groups) as [resource, rights] (resource)}
             <section class="permission-group bo-stack bo-u-gap-2">
@@ -235,10 +235,7 @@
   .roles-page { max-width: 1200px; margin: auto; color: var(--bo-text); }
   .page-heading h1, h2 { margin: 0; }
   .page-heading p, small { color: var(--bo-muted); }
-  .role-form > label { font-weight: var(--bo-font-weight-action); }
-  .role-form > input { padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
-  .role-form > input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
-  fieldset { border: 1px solid var(--bo-border); border-radius: var(--bo-radius-surface); max-height: 350px; overflow: auto; margin-top: var(--bo-space-3); }
+  fieldset { max-height: 350px; overflow: auto; }
   legend { font-weight: var(--bo-font-weight-bold); }
   .permission-group { margin: var(--bo-space-3) 0; }
   .permission-choice { flex-wrap: nowrap; font-size: var(--bo-font-size-account); }

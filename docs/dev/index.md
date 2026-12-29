@@ -122,3 +122,9 @@ The unsupported-locale regression assertions now expect English rather than the 
 FR : L'écran Roles compose le panneau et les groupes d'actions natifs, avec les jetons de saisie et de focus. La liste de permissions conserve sa zone défilante et ses contrôles spécifiques. Aucun changement d'API, d'autorisations ni de libellés. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
 
 EN: Roles composes native panels and action groups with form and focus tokens. The permission list retains its scrolling area and specialized controls. No API, permission or UI text changes. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.
+
+## Design System BO — formulaires / forms (29/12/2026)
+
+FR : Le formulaire de rôles utilise `bo-form`, `bo-label`, `bo-control` et `bo-fieldset` ; le défilement des permissions et les cases à cocher restent spécifiques au module. Les styles génériques sont fournis par le BO `dev`. Aucun changement des API, de la logique métier ni des dictionnaires FR/EN.
+
+EN: The roles form uses `bo-form`, `bo-label`, `bo-control` and `bo-fieldset`; permission scrolling and checkboxes remain module-specific. The generic styles are supplied by the BO `dev` host. APIs, business logic and FR/EN dictionaries are unchanged.
