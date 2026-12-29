@@ -128,3 +128,9 @@ EN: Roles composes native panels and action groups with form and focus tokens. T
 FR : Le formulaire de rôles utilise `bo-form`, `bo-label`, `bo-control` et `bo-fieldset` ; le défilement des permissions et les cases à cocher restent spécifiques au module. Les styles génériques sont fournis par le BO `dev`. Aucun changement des API, de la logique métier ni des dictionnaires FR/EN.
 
 EN: The roles form uses `bo-form`, `bo-label`, `bo-control` and `bo-fieldset`; permission scrolling and checkboxes remain module-specific. The generic styles are supplied by the BO `dev` host. APIs, business logic and FR/EN dictionaries are unchanged.
+
+## Design System BO — hiérarchie des pages / page hierarchy (29/12/2026)
+
+FR : Les pages BO utilisent `bo-page`, `bo-page-heading`, `bo-page-title` et `bo-page-description` du BO natif. Les contrôles et la disposition métier restent inchangés. Mettre à jour le BO `dev` avant la synchronisation du module. Aucun changement de chaînes FR/EN, d’API ou d’ACL. CT visuel clair/sombre et responsive requis.
+
+EN: BO pages use native BO `bo-page`, `bo-page-heading`, `bo-page-title` and `bo-page-description`. Business controls and layout are unchanged. Update the BO `dev` host before synchronizing the module. No FR/EN copy, API or ACL changes. Light/dark and responsive visual crash tests are required.
