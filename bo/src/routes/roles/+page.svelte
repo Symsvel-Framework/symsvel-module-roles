@@ -170,15 +170,15 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<div class="roles-page">
-  <header class="page-heading">
+<div class="roles-page bo-stack bo-u-gap-5">
+  <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
     <div><h1>{t.heading}</h1><p>{t.intro}</p></div>
     <Button type="button" onclick={() => open()}>{t.create}</Button>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
-  <section class="panel">
-    <div class="section-heading">
+  <section class="panel bo-panel">
+    <div class="section-heading bo-cluster bo-u-between bo-u-gap-3 bo-u-mb-4">
       <h2>{t.title}</h2>
       <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
     </div>
@@ -198,7 +198,7 @@
 
   <Modal open={showForm} title={editing ? t.edit : t.create} onClose={() => showForm = false}>
     {#if formError}<Alert kind="error">{formError}</Alert>{/if}
-    <form class="role-form" onsubmit={save}>
+    <form class="role-form bo-stack bo-u-gap-3" onsubmit={save}>
       <label for="role-code">{t.code}</label>
       <input id="role-code" bind:value={code} disabled={editing !== null} maxlength="100" required />
       {#if !editing}<small>{t.codeRule}</small>{/if}
@@ -208,10 +208,10 @@
         <fieldset>
           <legend>{t.permissions}</legend>
           {#each Object.entries(groups) as [resource, rights] (resource)}
-            <section class="permission-group">
+            <section class="permission-group bo-stack bo-u-gap-2">
               <strong>{resource}</strong>
               {#each rights as permission (permission.code)}
-                <label class="permission-choice">
+                <label class="permission-choice bo-cluster bo-u-start bo-u-gap-2">
                   <input type="checkbox" checked={chosen.includes(permission.code)}
                     onchange={() => toggle(permission.code)} />
                   <span>{permissionLabel(language, permission)}<small>{permission.code}{permission.technical ? ` · ${t.technical}` : ''}</small></span>
@@ -223,7 +223,7 @@
       {:else}
         <small>{t.noManage}</small>
       {/if}
-      <div class="role-actions">
+      <div class="role-actions bo-cluster bo-u-gap-3 bo-u-mt-4">
         <Button type="button" variant="secondary" onclick={() => showForm = false}>{t.cancel}</Button>
         <Button type="submit" variant="success" disabled={saving}>{saving ? t.saving : t.save}</Button>
       </div>
@@ -232,22 +232,17 @@
 </div>
 
 <style>
-  .roles-page { max-width: 1200px; margin: auto; display: grid; gap: 20px; }
-  .page-heading, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .roles-page { max-width: 1200px; margin: auto; color: var(--bo-text); }
   .page-heading h1, h2 { margin: 0; }
   .page-heading p, small { color: var(--bo-muted); }
-  .panel { padding: 24px; background: var(--bo-surface); color: var(--bo-text); border: 1px solid var(--bo-border); border-radius: 14px; min-width: 0; }
-  .section-heading { margin-bottom: 16px; }
-  .role-form { display: grid; gap: 10px; }
-  .role-form > label { font-weight: 650; }
-  .role-form > input { padding: 11px; border: 1px solid var(--bo-border); border-radius: 8px; font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; }
-  .role-form > input:focus-visible { outline: 2px solid var(--bo-focus); outline-offset: 2px; }
-  fieldset { border: 1px solid var(--bo-border); border-radius: 10px; max-height: 350px; overflow: auto; margin-top: 14px; }
-  legend { font-weight: 700; }
-  .permission-group { display: grid; gap: 8px; margin: 12px 0; }
-  .permission-choice { display: flex; align-items: flex-start; gap: 8px; font-size: .9rem; }
-  .permission-choice input { margin-top: 4px; accent-color: var(--bo-primary); }
-  .permission-choice small { display: block; margin-top: 4px; font-size: .72rem; }
-  .roles-page { color: var(--bo-text); }
-  .role-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .role-form > label { font-weight: var(--bo-font-weight-action); }
+  .role-form > input { padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); box-sizing: border-box; }
+  .role-form > input:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
+  fieldset { border: 1px solid var(--bo-border); border-radius: var(--bo-radius-surface); max-height: 350px; overflow: auto; margin-top: var(--bo-space-3); }
+  legend { font-weight: var(--bo-font-weight-bold); }
+  .permission-group { margin: var(--bo-space-3) 0; }
+  .permission-choice { flex-wrap: nowrap; font-size: var(--bo-font-size-account); }
+  .permission-choice input { margin-top: var(--bo-space-1); accent-color: var(--bo-primary); flex-shrink: 0; }
+  .permission-choice small { display: block; margin-top: var(--bo-space-1); font-size: var(--bo-font-size-xs); }
+  .role-actions { justify-content: flex-end; }
 </style>

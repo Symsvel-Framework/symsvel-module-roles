@@ -59,6 +59,7 @@ jobs:
           mkdir -p assembled-bo/src/lib/modules/roles/routes/roles
           mkdir -p assembled-bo/src/routes/roles
           cp bo/src/lib/modules/roles/*.ts assembled-bo/src/lib/modules/roles/
+          cp bo/tests/design-system.test.ts assembled-bo/src/lib/modules/roles/design-system.test.ts
           cp bo/src/routes/roles/+page.svelte assembled-bo/src/lib/modules/roles/routes/roles/+page.svelte
           cat > assembled-bo/src/routes/roles/+page.svelte <<'ROUTE'
           <script lang="ts">
