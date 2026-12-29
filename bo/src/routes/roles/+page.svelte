@@ -170,16 +170,16 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<div class="roles-page bo-stack bo-u-gap-5">
+<div class="roles-page bo-page bo-stack bo-u-gap-5">
   <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
-    <div><h1>{t.heading}</h1><p>{t.intro}</p></div>
+    <div class="bo-page-heading"><h1 class="bo-page-title">{t.heading}</h1><p class="bo-page-description">{t.intro}</p></div>
     <Button type="button" onclick={() => open()}>{t.create}</Button>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
   <section class="panel bo-panel">
     <div class="section-heading bo-cluster bo-u-between bo-u-gap-3 bo-u-mb-4">
-      <h2>{t.title}</h2>
+      <h2 class="bo-section-title">{t.title}</h2>
       <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
     </div>
     <DataTable rows={visible} {columns} {actions} {loading} emptyMessage={t.none}
@@ -232,9 +232,7 @@
 </div>
 
 <style>
-  .roles-page { max-width: 1200px; margin: auto; color: var(--bo-text); }
-  .page-heading h1, h2 { margin: 0; }
-  .page-heading p, small { color: var(--bo-muted); }
+  small { color: var(--bo-muted); }
   fieldset { max-height: 350px; overflow: auto; }
   legend { font-weight: var(--bo-font-weight-bold); }
   .permission-group { margin: var(--bo-space-3) 0; }
